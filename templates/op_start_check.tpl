@@ -1,7 +1,7 @@
 <form action="check.php" method="post">
     <{if $data|default:false}>
 
-        <div class="text-center" style="margin: 30px auto;">
+        <div class="text-center" style="margin: 1.875rem auto;">
             <input type="hidden" name="need_check_list" value="<{$need_check_list|default:''}>">
             <button type="submit" name="op" value="auto_fix" class="btn btn-primary"><{$smarty.const._MA_TADSITEMAP_FIX_NOW}></button>
         </div>
@@ -16,8 +16,8 @@
 
                         <div class="alert alert-info">
                             <div class="row">
-                                <div class="col-sm-6"><pre style="height:<{$item.line}>em;overflow: auto;color: #afafaf;" class="form-control"><{$item.html_v}></pre></div>
-                                <div class="col-sm-6"><pre style="height:<{$item.line}>em;overflow: auto;color: #afafaf;" class="form-control"><{$item.fix_v}></pre></div>
+                                <div class="col-sm-6"><pre style="height:<{$item.line}>em;overflow: auto;color: #444444;" class="form-control"><{$item.html_v}></pre></div>
+                                <div class="col-sm-6"><pre style="height:<{$item.line}>em;overflow: auto;color: #444444;" class="form-control"><{$item.fix_v}></pre></div>
                             </div>
                         </div>
                     <{/foreach}>
@@ -25,7 +25,7 @@
             <{/foreach}>
         <{/foreach}>
 
-        <div class="text-center" style="margin: 30px auto;">
+        <div class="text-center" style="margin: 1.875rem auto;">
             <button type="submit" name="op" value="auto_fix" class="btn btn-primary"><{$smarty.const._MA_TADSITEMAP_FIX_NOW}></button>
         </div>
     <{else}>

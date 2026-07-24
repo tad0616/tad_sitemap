@@ -1,3 +1,4 @@
+<{$Breadcrumb|default:''}>
 <{$toolbar|default:''}>
 <{include file="$xoops_rootpath/modules/tad_sitemap/templates/op_`$now_op`.tpl"}>
 

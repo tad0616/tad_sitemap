@@ -19,21 +19,29 @@
     <{assign var="i" value=0}>
     <form action="main.php" method="post">
         <table class="table">
+            <caption style="caption-side: top;"><{$smarty.const._MI_TADSITEMA_NAME}></caption>
+
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 12.5rem;"><{$smarty.const._MA_TADSITEMAP_MODULE_NAME}></th>
+                    <th scope="col"><{$smarty.const._MA_TADSITEMAP_ITEM_CONFIG}></th>
+                </tr>
+            </thead>
         <{foreach from=$all_content item=map}>
             <{assign var="i" value=$i+1}>
             <{assign var="j" value=0}>
             <tr>
-                <th><{$i|default:''}>.<{$map.name}></th>
+                <th scope="row"><{$i|default:''}>.<{$map.name}></th>
                 <td>
                     <{if $map.item|default:false}>
                         <{foreach from=$map.item item=sub}>
                             <{assign var="j" value=$j+1}>
                             <div class="row my-1">
                                 <div class="col-sm-3">
-                                    <input type="text" name="name[<{$sub.mid}>][<{$sub.sort}>]" value="<{$sub.name}>" class="form-control form-control-sm" placeholder="<{$smarty.const._MA_TADSITEMAP_CLEAN}>" >
+                                    <input type="text" name="name[<{$sub.mid}>][<{$sub.sort}>]" value="<{$sub.name}>" class="form-control form-control-sm" placeholder="<{$smarty.const._MA_TADSITEMAP_CLEAN}>" aria-label="<{$sub.url}> <{$smarty.const._MA_TADSITEMAP_MODULE_NAME}>">
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" name="description[<{$sub.mid}>][<{$sub.sort}>]" value="<{$sub.description}>" class="form-control form-control-sm" placeholder="<{$smarty.const._MA_TADSITEMAP_INPUT_DESC}>">
+                                    <input type="text" name="description[<{$sub.mid}>][<{$sub.sort}>]" value="<{$sub.description}>" class="form-control form-control-sm" placeholder="<{$smarty.const._MA_TADSITEMAP_INPUT_DESC}>" aria-label="<{$sub.url}> <{$smarty.const._MA_TADSITEMAP_INPUT_DESC}>">
                                 </div>
                                 <div class="col-sm-3">
                                     <{$sub.url}>
@@ -54,6 +62,7 @@
     <{if $smarty.session.tad_sitemap_adm|default:false}>
         <div class="text-right text-end">
             <a href="<{$xoops_url}>/modules/tad_sitemap/admin/main.php?op=auto_sitemap" class="btn btn-info"><{$smarty.const._MA_TADSITEMAP_AUTO_IMPORT}></a>
+            <a href="<{$xoops_url}>/modules/tad_sitemap/admin/main.php?op=auto_sitemap&mode=clear" class="btn btn-primary"><{$smarty.const._MA_TADSITEMAP_CLEAR_IMPORT}></a>
         </div>
     <{/if}>
 
@@ -62,6 +71,7 @@
     <{if $smarty.session.tad_sitemap_adm|default:false}>
     <div class="jumbotron bg-light p-5 rounded-lg m-3 text-center">
         <a href="<{$xoops_url}>/modules/tad_sitemap/admin/main.php?op=auto_sitemap" class="btn btn-info"><{$smarty.const._MA_TADSITEMAP_AUTO_IMPORT}></a>
+        <a href="<{$xoops_url}>/modules/tad_sitemap/admin/main.php?op=auto_sitemap&mode=clear" class="btn btn-primary"><{$smarty.const._MA_TADSITEMAP_CLEAR_IMPORT}></a>
     </div>
     <{/if}>
 <{/if}>

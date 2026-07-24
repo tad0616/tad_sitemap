@@ -9,7 +9,8 @@ define('_MA_TADSITEMAP_DESCRIPTION', '相關說明');
 define('_MA_TADSITEMAP_LAST_UPDATE', '最後更新');
 define('_MA_TADSITEMAP_SORT', '排序');
 define('_MA_TADSITEMAP_INPUT_DESC', '可輸入說明');
-define('_MA_TADSITEMAP_AUTO_IMPORT', '自動偵測網站地圖');
+define('_MA_TADSITEMAP_AUTO_IMPORT', '自動偵測網站導覽');
+define('_MA_TADSITEMAP_CLEAR_IMPORT', '清除現有資料，並自動偵測網站導覽');
 define('_MA_TADSITEMAP_HOMEPAGE', '首頁');
 define('_MA_TADSITEMAP_CLEAN', '清空表示不顯示該項目');
 
@@ -18,8 +19,8 @@ define('_MA_TADSITEMAP_TEXTSANITIZER_PATH', '開啟 <code>%s</code> 並搜尋「
 
 define('_MA_TADSITEMAP_PROFILE', '請<a href="' . XOOPS_URL . '/modules/system/admin.php?fct=preferences&op=show&confcat_id=2" target="_blank">至偏好設定</a>將「允許新會員註冊」設為「否」，因為註冊表格並不符合無障礙2.0，也容易產生垃圾帳號。');
 
-define('_MA_TADSITEMAP_NAV_LINK', '導覽列並無「網站地圖」連結，<a href="check.php?op=add2nav">可按此自動加入</a>');
-define('_MA_TADSITEMAP_LINK_ENABLE', '導覽列有「網站地圖」連結，但未啟用，<a href="check.php?op=enable4nav&menuid=%s">可按此自動啟用</a>');
+define('_MA_TADSITEMAP_NAV_LINK', '導覽列並無「網站導覽」連結，<a href="check.php?op=add2nav">可按此自動加入</a>');
+define('_MA_TADSITEMAP_LINK_ENABLE', '導覽列有「網站導覽」連結，但未啟用，<a href="check.php?op=enable4nav&menuid=%s">可按此自動啟用</a>');
 
 define('_MA_TADSITEMAP_DB_FIX', '按下方按鈕修正原有資料庫內容：');
 

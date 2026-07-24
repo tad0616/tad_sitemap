@@ -10,6 +10,7 @@ define('_MA_TADSITEMAP_LAST_UPDATE', 'Last Update');
 define('_MA_TADSITEMAP_SORT', 'Weight');
 define('_MA_TADSITEMAP_INPUT_DESC', 'Please input the description');
 define('_MA_TADSITEMAP_AUTO_IMPORT', 'Auto Detect Site Map');
+define('_MA_TADSITEMAP_CLEAR_IMPORT', 'Clear existing data and automatically detect the sitemap.');
 define('_MA_TADSITEMAP_HOMEPAGE', 'Homepage');
 define('_MA_TADSITEMAP_CLEAN', 'Empty items will not be displayed');
 
