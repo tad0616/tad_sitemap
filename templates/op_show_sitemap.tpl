@@ -5,36 +5,69 @@
 <p>
 
     ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>U</kbd>：導覽工具列。<br />
+    <{* 依佈景實際有無左、右區塊，決定是否顯示該區域的便捷鍵說明 *}>
+    <{assign var="has_left_blocks" value=false}>
+    <{assign var="has_right_blocks" value=false}>
+    <{if $xoBlocks.canvas_left|default:false}><{assign var="has_left_blocks" value=true}><{/if}>
+    <{if $xoBlocks.canvas_right|default:false}><{assign var="has_right_blocks" value=true}><{/if}>
     <{if $theme_type=='theme_type_1'}>
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：左邊區域，包含網頁左方各種功能區塊。<br />
+        <{if $has_left_blocks or $has_right_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：左邊區域，包含網頁左方各種功能區塊。<br />
+        <{/if}>
         ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>C</kbd>：主內容區，此區域為網頁主內容區及中間區塊。<br />
     <{elseif $theme_type=='theme_type_2'}>
         ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>C</kbd>：主內容區，此區域為網頁主內容區及中間區塊。<br />
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：右邊區域，包含網頁右方各種功能區塊。<br />
+        <{if $has_left_blocks or $has_right_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：右邊區域，包含網頁右方各種功能區塊。<br />
+        <{/if}>
     <{elseif $theme_type=='theme_type_3'}>
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：左邊區域，包含網頁左方各種功能區塊。<br />
+        <{if $has_left_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：左邊區域，包含網頁左方各種功能區塊。<br />
+        <{/if}>
         ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>C</kbd>：主內容區，此區域為網頁主內容區及中間區塊。<br />
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：下方區域，包含網頁下方各種功能區塊。<br />
+        <{if $has_right_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：下方區域，包含網頁下方各種功能區塊。<br />
+        <{/if}>
     <{elseif $theme_type=='theme_type_4'}>
         ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>C</kbd>：主內容區，此區域為網頁主內容區及中間區塊。<br />
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>S</kbd>：右邊區域，包含網頁右方各種功能區塊。<br />
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：下方區域，包含網頁下方各種功能區塊。<br />
+        <{if $has_left_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>S</kbd>：右邊區域，包含網頁右方各種功能區塊。<br />
+        <{/if}>
+        <{if $has_right_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：下方區域，包含網頁下方各種功能區塊。<br />
+        <{/if}>
     <{elseif $theme_type=='theme_type_5'}>
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：左邊區域，包含網頁左方各種功能區塊。<br />
+        <{if $has_left_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：左邊區域，包含網頁左方各種功能區塊。<br />
+        <{/if}>
         ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>C</kbd>：主內容區，此區域為網頁主內容區及中間區塊。<br />
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：右邊區域，包含網頁右方各種功能區塊。<br />
+        <{if $has_right_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：右邊區域，包含網頁右方各種功能區塊。<br />
+        <{/if}>
     <{elseif $theme_type=='theme_type_6'}>
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：左邊區域1，包含網頁左方區域1各種功能區塊。<br />
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：左邊區域2，包含網頁左方區域2各種功能區塊。<br />
+        <{if $has_left_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：左邊區域1，包含網頁左方區域1各種功能區塊。<br />
+        <{/if}>
+        <{if $has_right_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：左邊區域2，包含網頁左方區域2各種功能區塊。<br />
+        <{/if}>
         ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>C</kbd>：主內容區，此區域為網頁主內容區及中間區塊。<br />
     <{elseif $theme_type=='theme_type_7'}>
         ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>C</kbd>：主內容區，此區域為網頁主內容區及中間區塊。<br />
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：右邊區域1，包含網頁右方區域1各種功能區塊。<br />
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：右邊區域2，包含網頁右方區域2各種功能區塊。<br />
+        <{if $has_left_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：右邊區域1，包含網頁右方區域1各種功能區塊。<br />
+        <{/if}>
+        <{if $has_right_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：右邊區域2，包含網頁右方區域2各種功能區塊。<br />
+        <{/if}>
     <{elseif $theme_type=='theme_type_8'}>
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：上方區域，包含網頁上方區域各種功能區塊。<br />
+        <{if $has_left_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>L</kbd>：上方區域，包含網頁上方區域各種功能區塊。<br />
+        <{/if}>
         ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>C</kbd>：主內容區，此區域為網頁主內容區及中間區塊。<br />
-        ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：下方區域，包含網頁下方區域各種功能區塊。<br />
+        <{if $has_right_blocks}>
+            ◎ <kbd><kbd>Alt</kbd></kbd>+ <kbd>B</kbd>：下方區域，包含網頁下方區域各種功能區塊。<br />
+        <{/if}>
     <{/if}>
 </p>
 <p>不同瀏覽器的<kbd>快速鍵</kbd>觸發方式略有不同（常見是 <kbd>Alt</kbd> + <kbd>快速鍵</kbd>）：</p>
@@ -44,6 +77,54 @@
     <li>macOS Safari / Firefox → <kbd>Control</kbd> + <kbd>Option</kbd> + <kbd>快速鍵</kbd></li>
     <li>macOS Chrome → <kbd>Control</kbd> + <kbd>Option</kbd> +<kbd>快速鍵</kbd></li>
 </ul>
+
+<{* ===== 輪播圖操作說明（無障礙鍵盤操作）===== *}>
+<section class="carousel-guide" aria-labelledby="carousel-guide-title">
+    <h3 id="carousel-guide-title" class="carousel-guide__title">
+        <i class="fa fa-images" aria-hidden="true"></i> 輪播圖操作說明
+    </h3>
+    <p class="carousel-guide__intro">
+        本網站若有使用包含多張圖片的輪播區，其鍵盤操作方式如下：
+    </p>
+    <ol class="carousel-guide__list">
+        <li>
+            使用 <kbd>Tab</kbd> 鍵可進入輪播區，依序聚焦
+            <strong>暫停鍵</strong>、<strong>圖片連結</strong>與<strong>頁面指示圈</strong>。
+        </li>
+        <li>
+            聚焦於下方頁面指示圈時，可使用
+            <kbd>←</kbd> <kbd>→</kbd> 左右方向鍵切換至其他輪播頁，
+            並以 <kbd>Enter</kbd> 鍵前往該頁。
+        </li>
+        <li>
+            於圖片區域可使用 <kbd>←</kbd> <kbd>→</kbd> 左右方向鍵切換
+            <strong>上一張</strong>／<strong>下一張</strong>。
+        </li>
+    </ol>
+</section>
+
+<{if $menu_var|default:false}>
+<h3>導覽列</h3>
+    <ul>
+        <{foreach from=$menu_var key=k item=menu}>
+            <li><a href="<{$menu.url}>" title="點此可連至「<{$menu.title}>」"><{$menu.title}></a></li>
+        <{/foreach}>
+    </ul>
+<{/if}>
+<{*
+id
+title
+url
+target
+icon
+img
+status
+link_cate_name
+link_cate_sn
+read_group
+submenu
+*}>
+<h3>內容模組頁面</h3>
 <{if $all_content|default:false}>
     <{assign var="i" value=0}>
     <nav aria-label="站點地圖導航">
@@ -119,6 +200,70 @@
         .badge {
             margin-right: 0.5rem;
         }
+
+    .carousel-guide {
+        margin: 1.5rem 0;
+        padding: 1.25rem 1.5rem;
+        background: #f5f9ff;
+        border-left: 4px solid #003D7A;
+        border-radius: 6px;
+    }
+    .carousel-guide__title {
+        margin: 0 0 0.75rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #003D7A;
+    }
+    .carousel-guide__title .fa {
+        margin-right: 0.35rem;
+    }
+    .carousel-guide__intro {
+        margin: 0 0 0.75rem;
+        color: #333;
+    }
+    .carousel-guide__list {
+        margin: 0;
+        padding-left: 1.5rem;
+        color: #333;
+        line-height: 1.8;
+    }
+    .carousel-guide__list li {
+        margin-bottom: 0.5rem;
+    }
+    .carousel-guide__list li:last-child {
+        margin-bottom: 0;
+    }
+    /* 按鍵標示樣式（若佈景主題未定義 kbd 樣式時的後援） */
+    .carousel-guide kbd {
+        display: inline-block;
+        min-width: 1.6em;
+        padding: 0.1em 0.45em;
+        font-family: inherit;
+        font-size: 0.9em;
+        line-height: 1.4;
+        text-align: center;
+        color: #212529;
+        background: #fff;
+        border: 1px solid #adb5bd;
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+    }
+    /* 深色模式支援 */
+    @media (prefers-color-scheme: dark) {
+        .carousel-guide {
+            background: #1a2332;
+            border-left-color: #6ea8ff;
+        }
+        .carousel-guide__title { color: #6ea8ff; }
+        .carousel-guide__intro,
+        .carousel-guide__list { color: #e0e0e0; }
+        .carousel-guide kbd {
+            color: #e0e0e0;
+            background: #2a3444;
+            border-color: #555;
+        }
+    }
     </style>
 
 <{else}>
