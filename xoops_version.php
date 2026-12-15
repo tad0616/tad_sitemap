@@ -5,24 +5,24 @@ global $xoopsConfig;
 //---模組基本資訊---//
 $modversion['name'] = _MI_TADSITEMA_NAME;
 // $modversion['version'] = '2.0';
-$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '3.0.0-Stable' : '3.0';
+$modversion['version']     = (isset($_SESSION['xoops_version']) && $_SESSION['xoops_version'] >= 20511) ? '3.1.0-Stable' : '3.1';
 $modversion['description'] = _MI_TADSITEMA_DESC;
 $modversion['author']      = _MI_TADSITEMA_AUTHOR;
 $modversion['credits']     = _MI_TADSITEMA_CREDITS;
 $modversion['help']        = 'page=help';
 $modversion['license']     = 'GPL see LICENSE';
-$modversion['image']       = "images/logo_{$xoopsConfig['language']}.png";
+$modversion['image']       = 'images/logo_' . ($xoopsConfig['language'] ?? 'tchinese_utf8') . '.png';
 $modversion['dirname']     = basename(__DIR__);
 
 //---模組狀態資訊---//
-$modversion['release_date']        = '2024-12-12';
+$modversion['release_date']        = '2026-12-15'; // release: 2026-12-15 v3.1
 $modversion['module_website_url']  = 'https://tad0616.net';
 $modversion['module_website_name'] = _MI_TADSITEMA_AUTHOR_WEB;
 $modversion['module_status']       = 'release';
 $modversion['author_website_url']  = 'https://tad0616.net';
 $modversion['author_website_name'] = _MI_TADSITEMA_AUTHOR_WEB;
-$modversion['min_php']             = 5.4;
-$modversion['min_xoops']           = '2.5.10';
+$modversion['min_php']             = 8.3;
+$modversion['min_xoops']           = '2.5.11';
 
 //---paypal資訊---//
 $modversion['paypal'] = [

@@ -13,31 +13,27 @@ define('_MA_TADSITEMAP_AUTO_IMPORT', '自動偵測網站導覽');
 define('_MA_TADSITEMAP_CLEAR_IMPORT', '清除現有資料，並自動偵測網站導覽');
 define('_MA_TADSITEMAP_HOMEPAGE', '首頁');
 define('_MA_TADSITEMAP_CLEAN', '清空表示不顯示該項目');
+define('_MA_TADSITEMAP_MODULE_NAME', '模組名稱');
+define('_MA_TADSITEMAP_ITEM_CONFIG', '導覽項目設定');
+define('_MA_TADSITEMAP_ADMIN_DESC', '管理各已啟用模組於前台「網站導覽」顯示的項目名稱與說明，清空名稱即隱藏該項目。');
+define('_MA_TADSITEMAP_FILTER_PLACEHOLDER', '搜尋模組名稱、項目名稱或連結網址…');
+define('_MA_TADSITEMAP_FILTER_LABEL', '篩選導覽項目');
+define('_MA_TADSITEMAP_FILTER_CLEAR', '清除');
+define('_MA_TADSITEMAP_SUMMARY_COUNT', '共 %1$d 個模組・%2$d 個項目');
+define('_MA_TADSITEMAP_ITEM_COUNT', '%d 項');
+define('_MA_TADSITEMAP_NO_ITEMS', '尚無子項目');
+define('_MA_TADSITEMAP_EMPTY_HINT', '尚未建立任何網站導覽項目，請點擊下方按鈕自動偵測已啟用模組。');
+define('_MA_TADSITEMAP_NO_MATCH', '找不到符合篩選條件的模組或導覽項目。');
 
-define('_MA_TADSITEMAP_XOOPS_CSS', 'xoops.css有 %s 處未修正，若無<a href="https://schoolweb.tn.edu.tw/~matrix/xoops.css" target="_blank">請手動下載或按右鍵另存 xoops.css</a>，並覆蓋 %s 即可');
-define('_MA_TADSITEMAP_TEXTSANITIZER_PATH', '開啟 <code>%s</code> 並搜尋「<code>$text = $this->makeClickable($text);</code>」（共三處），並將該行改為：「<code>$text = XoopsModules\Tadtools\Utility::linkify($text);</code>」後，儲存上傳並覆蓋');
-
-define('_MA_TADSITEMAP_PROFILE', '請<a href="' . XOOPS_URL . '/modules/system/admin.php?fct=preferences&op=show&confcat_id=2" target="_blank">至偏好設定</a>將「允許新會員註冊」設為「否」，因為註冊表格並不符合無障礙2.0，也容易產生垃圾帳號。');
-
-define('_MA_TADSITEMAP_NAV_LINK', '導覽列並無「網站導覽」連結，<a href="check.php?op=add2nav">可按此自動加入</a>');
-define('_MA_TADSITEMAP_LINK_ENABLE', '導覽列有「網站導覽」連結，但未啟用，<a href="check.php?op=enable4nav&menuid=%s">可按此自動啟用</a>');
-
-define('_MA_TADSITEMAP_DB_FIX', '按下方按鈕修正原有資料庫內容：');
-
-define('_MA_TADSITEMAP_VIEW_FIX', '預覽後修正');
-define('_MA_TADSITEMAP_VIEW_FIX_AGAIN', '再次預覽修正');
-define('_MA_TADSITEMAP_AUTO_FIX', '直接自動修正');
-
-define('_MA_TADSITEMAP_DL_FREEGO', '最後請 <a href="https://accessibility.moda.gov.tw/Download/Detail/2763?Category=70" target="_blank">下載FreeGo 110.07</a>，並以 AA標準檢測「' . XOOPS_URL . '」');
-// define('_MA_TADSITEMAP_DL_FREEGO', '最後請 <a href="https://accessibility.moda.gov.tw/Download/Detail/2763?Category=70" target="_blank">下載FreeGo 110.07</a>，網址輸入「' . XOOPS_URL . '」，並設定「全網站」以「AA」標準進行檢測，<span class="text-danger">需於「排除網頁」加入「' . XOOPS_URL . '/modules/tadtools/download.php」</span>以避免檔案下載部份無法通過檢測');
-define('_MA_TADSITEMAP_STATEMENT', '本程式僅盡量協助通過未登入網站狀態下的機器檢查，無法保證人工查核可以通過。');
-
-define('_MA_TADSITEMAP_TABLE_COL', '欄位');
-define('_MA_TADSITEMAP_NEED_FIX', '欄位（%s）需修改部份：');
-define('_MA_TADSITEMAP_FIX_NOW', '立即修正');
-define('_MA_TADSITEMAP_THATS_ALL', '修正程式能做的都做了，剩下的就請自行處理。');
-define('_MA_TADSITEMAP_FIX_THEME_FS', '已將 %s 佈景預設字型尺寸單位從 %s 改為 %s');
-define('_MA_TADSITEMAP_COMMENT_CLOSED', '已將 %s 的評論功能關閉，以符合無障礙標準，並避免垃圾訊息入侵');
-define('_MA_TADSITEMAP_FACEBOOK_CLOSED', '已將 %s 的facebook留言框關閉，以符合無障礙標準');
-define('_MA_TADSITEMAP_TAD_WEB_SCHEDULE_FIX', '完成多人網頁功課表樣板的修正，以符合無障礙標準');
-define('_MA_TADSITEMAP_TAD_WEB_FB_CLOSED', '已關閉「%s」的「%s」功能中的facebook留言框關閉，以符合無障礙標準');
+//設定檢查
+define('_MA_TADSITEMAP_SETTING_CHECK', '網站設定檢查');
+define('_MA_TADSITEMAP_NAV_LINK_TEXT', '導覽列並無「網站導覽」連結：');
+define('_MA_TADSITEMAP_NAV_LINK_BTN', '自動加入導覽列');
+define('_MA_TADSITEMAP_LINK_ENABLE_TEXT', '導覽列有「網站導覽」連結，但未啟用：');
+define('_MA_TADSITEMAP_LINK_ENABLE_BTN', '自動啟用連結');
+define('_MA_TADSITEMAP_PROFILE', '目前「允許新會員註冊」為開啟狀態，若不開放註冊可<a href="' . XOOPS_URL . '/modules/system/admin.php?fct=preferences&amp;op=show&amp;confcat_id=2" target="_blank" rel="noopener noreferrer">至系統偏好設定（另開新視窗）</a>將其設為「否」。');
+define('_MA_TADSITEMAP_XOOPS_CSS', '<code>%2$s</code> 尚有 %1$s 處使用 <code>px</code> 或 <code>pt</code> 字型單位，建議改為相對單位（如 <code>rem</code>）。');
+define('_MA_TADSITEMAP_THEME_FS_WARN', '佈景「%s」目前預設字型尺寸為 <code>%s</code>，建議改為相對單位（如 <code>rem</code>）。');
+define('_MA_TADSITEMAP_COMMENT_WARN', '模組「%s」目前已開啟評論功能，若不需要建議至該模組偏好設定關閉。');
+define('_MA_TADSITEMAP_FACEBOOK_WARN', '模組「%s」目前已開啟 Facebook 留言框，建議確認無障礙需求後決定是否關閉。');
+define('_MA_TADSITEMAP_TAD_WEB_FB_WARN', '多人網頁「%s」的「%s」功能已開啟 Facebook 留言框，建議確認無障礙需求後決定是否關閉。');

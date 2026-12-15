@@ -6,6 +6,10 @@ $GLOBALS['xoopsOption']['template_main'] = 'tad_sitemap_index.tpl';
 require __DIR__ . '/header.php';
 require_once XOOPS_ROOT_PATH . '/header.php';
 
+$css_file = __DIR__ . '/css/module.css';
+$css_ver  = file_exists($css_file) ? filemtime($css_file) : 1;
+$xoTheme->addStylesheet(XOOPS_URL . '/modules/tad_sitemap/css/module.css?v=' . $css_ver);
+
 $breadcrumbs[] = ['text' => '', 'url' => XOOPS_URL];
 $breadcrumbs[] = ['text' => _MD_TADSITEMA_SMNAME1, 'url' => XOOPS_URL . '/modules/tad_sitemap/index.php'];
 /*-----------執行動作判斷區----------*/
@@ -41,40 +45,36 @@ function show_sitemap()
     $sql    = 'SELECT * FROM `' . $xoopsDB->prefix('modules') . '` WHERE `isactive`=1 AND `hasmain`=1 AND `weight`!=0 ORDER BY `weight`,`last_update`';
     $result = Utility::query($sql) or Utility::web_error($sql, __FILE__, __LINE__);
 
+    // 一次讀取全部導覽項目並依 mid 分組，避免迴圈內 N+1 查詢
+    $sql2    = 'SELECT * FROM `' . $xoopsDB->prefix('tad_sitemap') . '` ORDER BY `mid`, `sort`';
+    $result2 = Utility::query($sql2) or Utility::web_error($sql2, __FILE__, __LINE__);
+
+    $sitemap_by_mid = [];
+    while (false !== ($all2 = $xoopsDB->fetchArray($result2))) {
+        $sitemap_by_mid[(int) $all2['mid']][] = [
+            'mid'         => (int) $all2['mid'],
+            'name'        => $myts->htmlSpecialChars((string) $all2['name']),
+            'url'         => $myts->htmlSpecialChars((string) $all2['url']),
+            'description' => $myts->htmlSpecialChars((string) $all2['description']),
+            'last_update' => $all2['last_update'],
+            'sort'        => (int) $all2['sort'],
+        ];
+    }
+
     $all_content = [];
     while (false !== ($all = $xoopsDB->fetchArray($result))) {
-        $sql2    = 'SELECT * FROM `' . $xoopsDB->prefix('tad_sitemap') . '` WHERE `mid`=? ORDER BY `sort`';
-        $result2 = Utility::query($sql2, 'i', [$all['mid']]) or Utility::web_error($sql2, __FILE__, __LINE__);
-
-        $j    = 0;
+        $mid  = (int) $all['mid'];
         $item = [];
-        while (false !== ($all2 = $xoopsDB->fetchArray($result2))) {
-            foreach ($all2 as $k => $v) {
-                $$k = $v;
-            }
-
-            //過濾讀出的變數值
-            $name        = $myts->htmlSpecialChars($name);
-            $url         = $myts->htmlSpecialChars($url);
-            $description = $myts->htmlSpecialChars($description);
-
-            $item[$j]['mod_name']    = $mod_name;
-            $item[$j]['mid']         = $mid;
-            $item[$j]['name']        = $name;
-            $item[$j]['url']         = $url;
-            $item[$j]['description'] = $description;
-            $item[$j]['last_update'] = $last_update;
-            $item[$j]['sort']        = $sort;
-            $j++;
+        foreach ($sitemap_by_mid[$mid] ?? [] as $row) {
+            $row['mod_name'] = $all['name'];
+            $item[]          = $row;
         }
         $all['item'] = $item;
 
         $all_content[] = $all;
-
     }
 
-    //刪除確認的JS
-    $xoopsTpl->assign('action', $_SERVER['PHP_SELF']);
+    $xoopsTpl->assign('action', htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8'));
     $xoopsTpl->assign('all_content', $all_content);
-    $xoopsTpl->assign('about_site', $xoopsModuleConfig['about_site']);
+    $xoopsTpl->assign('about_site', $xoopsModuleConfig['about_site'] ?? '');
 }

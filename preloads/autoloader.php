@@ -1,5 +1,7 @@
 <?php
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /**
  * @see http://www.php-fig.org/psr/psr-4/examples/
  */

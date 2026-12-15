@@ -1,3 +1,13 @@
+Tad Sitemap 3.1 (released on 2026-12-15)
+====================================
+1. Updated front-end accessibility instructions
+2. Show left/right block accesskey instructions only when the active theme actually has those block zones
+3. Updated minimum requirements to PHP 8.3 and XOOPS 2.5.11
+4. Removed the legacy accessibility check admin page and integrated site settings checks and navigation link actions into the main admin page
+5. Enforced POST and CSRF token validation for admin actions, and improved PHP 8.3-8.5, Smarty 4/5, jQuery 4.0, Bootstrap 5, WCAG 2.1 AAA accessibility, and query performance compatibility
+6. Redesigned front-end and admin UI with high-contrast accessible styling, clean low-border layouts, and live admin filtering
+7. Limited theme font-size unit checks in admin site settings to the current default theme
+
 Tad Sitemap 3.0 (released on 2024-12-12)
 ====================================
 1. Support XOOPS 2.5.11

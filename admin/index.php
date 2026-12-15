@@ -29,4 +29,3 @@ if (!isset($_SESSION['tad_sitemap_adm'])) {
 }
 
 require __DIR__ . '/footer.php';
-xoops_cp_footer();

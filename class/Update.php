@@ -2,6 +2,8 @@
 
 namespace XoopsModules\Tad_sitemap;
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /*
 Update Class Definition
 

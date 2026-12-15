@@ -1,11 +1,17 @@
 <{$Breadcrumb|default:''}>
 <{$toolbar|default:''}>
-<{include file="$xoops_rootpath/modules/tad_sitemap/templates/op_`$now_op`.tpl"}>
+<div class="mod-tad-sitemap mod-tad-sitemap--front">
+    <{include file="$xoops_rootpath/modules/tad_sitemap/templates/op_`$now_op`.tpl"}>
+</div>
 
-
-<script type="text/javascript">
-    $(document).ready(function(){
-        $('[data-toggle="tooltip"]').tooltip();
-        $('[data-bs-toggle="tooltip"]').tooltip();
+<{literal}>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+                new bootstrap.Tooltip(el);
+            });
+        }
     });
 </script>
+<{/literal}>

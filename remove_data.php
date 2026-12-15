@@ -4,6 +4,9 @@ use XoopsModules\Tadtools\Utility;
 $GLOBALS['xoopsOption']['template_main'] = 'tad_sitemap_index.tpl';
 require __DIR__ . '/header.php';
 require_once XOOPS_ROOT_PATH . '/header.php';
+$css_file = __DIR__ . '/css/module.css';
+$css_ver  = file_exists($css_file) ? filemtime($css_file) : 1;
+$xoTheme->addStylesheet(XOOPS_URL . '/modules/tad_sitemap/css/module.css?v=' . $css_ver);
 $op = 'remove_data';
 
 $breadcrumbs[] = ['text' => '', 'url' => XOOPS_URL];

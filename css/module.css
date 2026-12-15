@@ -1,0 +1,444 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   Tad Sitemap 前台專屬樣式
+   命名空間：.mod-tad-sitemap（絕不污染全站佈景）
+   風格：soft-editorial + modern-clean（青黛深藍 AAA 高對比配色）
+   ========================================================================== */
+
+.mod-tad-sitemap {
+  --mod-primary: #0a3d91;
+  --mod-primary-hover: #08306f;
+  --mod-primary-soft: #eef4fc;
+  --mod-panel-bg: #f8f9fa;
+  --mod-surface: #ffffff;
+  --mod-border: #dce3ec;
+  --mod-text: #1f2937;
+  --mod-muted: #4d4d4d;
+  --mod-radius: 0.625rem;
+  color: var(--mod-text);
+  line-height: 1.75;
+}
+
+/* 頁首標題區 */
+.mod-tad-sitemap .sitemap-header {
+  margin-bottom: 1.5rem;
+}
+
+.mod-tad-sitemap .sitemap-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--mod-primary);
+  line-height: 1.35;
+}
+
+.mod-tad-sitemap .sitemap-lead {
+  margin: 0;
+  color: var(--mod-muted);
+  font-size: 1rem;
+}
+
+/* 區塊標題 */
+.mod-tad-sitemap .sitemap-section {
+  margin-bottom: 2rem;
+}
+
+.mod-tad-sitemap .sitemap-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--mod-primary);
+  border-bottom: 2px solid var(--mod-border);
+}
+
+.mod-tad-sitemap .sitemap-section-title .fa {
+  color: var(--mod-primary);
+}
+
+/* 柔和無外框資訊面板 */
+.mod-tad-sitemap .sitemap-panel {
+  background: var(--mod-panel-bg);
+  border-radius: var(--mod-radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.mod-tad-sitemap .sitemap-panel__intro {
+  margin: 0 0 1rem;
+  color: var(--mod-text);
+}
+
+/* 便捷鍵清單與瀏覽器觸發對照 */
+.mod-tad-sitemap .sitemap-key-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+}
+
+.mod-tad-sitemap .sitemap-key-box {
+  background: var(--mod-surface);
+  border: 1px solid var(--mod-border);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.mod-tad-sitemap .sitemap-key-box__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--mod-primary);
+}
+
+.mod-tad-sitemap .sitemap-key-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.mod-tad-sitemap .sitemap-key-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  line-height: 1.6;
+}
+
+.mod-tad-sitemap .sitemap-key-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--mod-text);
+}
+
+.mod-tad-sitemap .sitemap-key-desc {
+  color: var(--mod-muted);
+}
+
+/* 鍵帽樣式 */
+.mod-tad-sitemap kbd {
+  display: inline-block;
+  min-width: 1.65em;
+  padding: 0.12em 0.48em;
+  font-family: inherit;
+  font-size: 0.875em;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  color: #1f2937;
+  background: #ffffff;
+  border: 1px solid #8b95a5;
+  border-bottom-width: 2px;
+  border-radius: 0.3rem;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+}
+
+/* 輪播圖操作說明 */
+.mod-tad-sitemap .carousel-guide {
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--mod-primary-soft);
+  border-left: 4px solid var(--mod-primary);
+  border-radius: var(--mod-radius);
+}
+
+.mod-tad-sitemap .carousel-guide__title {
+  margin: 0 0 0.625rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mod-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mod-tad-sitemap .carousel-guide__intro {
+  margin: 0 0 0.75rem;
+  color: var(--mod-text);
+}
+
+.mod-tad-sitemap .carousel-guide__list {
+  margin: 0;
+  padding-left: 1.35rem;
+  color: var(--mod-text);
+  line-height: 1.8;
+}
+
+.mod-tad-sitemap .carousel-guide__list li {
+  margin-bottom: 0.4rem;
+}
+
+.mod-tad-sitemap .carousel-guide__list li:last-child {
+  margin-bottom: 0;
+}
+
+/* 導覽列快速連結 */
+.mod-tad-sitemap .sitemap-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.mod-tad-sitemap .sitemap-nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  background: var(--mod-panel-bg);
+  border: 1px solid var(--mod-border);
+  border-radius: 999px;
+  color: var(--mod-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mod-tad-sitemap .sitemap-nav-list a:hover {
+  background: var(--mod-primary);
+  border-color: var(--mod-primary);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* 內容模組頁面網格 */
+.mod-tad-sitemap .sitemap-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 1.25rem;
+}
+
+.mod-tad-sitemap .sitemap-category {
+  background: var(--mod-panel-bg);
+  border: 1px solid var(--mod-border);
+  border-radius: var(--mod-radius);
+  padding: 1.125rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.mod-tad-sitemap .sitemap-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.6rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--mod-text);
+  border-bottom: 1px solid var(--mod-border);
+}
+
+.mod-tad-sitemap .sitemap-heading-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.4rem;
+  border-radius: 0.375rem;
+  background: var(--mod-primary);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mod-tad-sitemap .sitemap-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mod-tad-sitemap .sitemap-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  line-height: 1.55;
+}
+
+.mod-tad-sitemap .sitemap-item-badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.3rem;
+  background: #2b3440;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mod-tad-sitemap .sitemap-item a {
+  color: var(--mod-primary);
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.mod-tad-sitemap .sitemap-item a:hover {
+  color: var(--mod-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mod-tad-sitemap .sitemap-description {
+  color: var(--mod-muted);
+  font-weight: 400;
+  font-size: 0.92rem;
+}
+
+/* 隱私權政策（soft-editorial 閱讀排版） */
+.mod-tad-sitemap .sitemap-article {
+  max-width: 56rem;
+  line-height: 1.85;
+}
+
+.mod-tad-sitemap .sitemap-article-intro {
+  background: var(--mod-panel-bg);
+  border-radius: var(--mod-radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+  color: var(--mod-text);
+}
+
+.mod-tad-sitemap .sitemap-article-section {
+  margin-bottom: 1.75rem;
+}
+
+.mod-tad-sitemap .sitemap-article-section h3 {
+  margin: 0 0 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--mod-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--mod-primary);
+  line-height: 1.4;
+}
+
+.mod-tad-sitemap .sitemap-article-section ul {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 0;
+}
+
+.mod-tad-sitemap .sitemap-article-section li {
+  margin-bottom: 0.6rem;
+}
+
+/* 用戶資料刪除方法（步驟清單） */
+.mod-tad-sitemap .sitemap-steps {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.mod-tad-sitemap .sitemap-steps li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--mod-panel-bg);
+  border: 1px solid var(--mod-border);
+  border-radius: var(--mod-radius);
+  padding: 1rem 1.25rem;
+}
+
+.mod-tad-sitemap .sitemap-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--mod-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.mod-tad-sitemap .sitemap-step-body {
+  flex: 1;
+  color: var(--mod-text);
+}
+
+.mod-tad-sitemap .sitemap-step-body a {
+  color: var(--mod-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mod-tad-sitemap .sitemap-step-body a:hover {
+  color: var(--mod-primary-hover);
+}
+
+/* 空狀態面板 */
+.mod-tad-sitemap .sitemap-empty {
+  background: var(--mod-panel-bg);
+  border-radius: var(--mod-radius);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+/* 按鈕與焦點（無障礙 AAA 44x44 觸控與 :focus-visible） */
+.mod-tad-sitemap .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  min-width: 44px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.mod-tad-sitemap .btn-primary {
+  background-color: var(--mod-primary);
+  border-color: var(--mod-primary);
+  color: #ffffff;
+}
+
+.mod-tad-sitemap .btn-primary:hover,
+.mod-tad-sitemap .btn-primary:focus-visible {
+  background-color: var(--mod-primary-hover);
+  border-color: var(--mod-primary-hover);
+  color: #ffffff;
+}
+
+.mod-tad-sitemap :where(a, button, input):focus-visible {
+  outline: 3px solid var(--mod-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .mod-tad-sitemap .sitemap-panel,
+  .mod-tad-sitemap .carousel-guide {
+    padding: 1rem;
+  }
+
+  .mod-tad-sitemap .sitemap-steps li {
+    align-items: flex-start;
+  }
+}
